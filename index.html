@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Location de voiture 24/7</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css"/>
+    <script type="module" src="./assets/js/script.js" defer></script>
+</head>
+<body>
+<header class="hero" id="hero">
+    <div class="overlay" aria-hidden="true"></div>
+
+    <div class="nav-wrap">
+        <button class="burger" id="burger" aria-label="Ouvrir le menu"><span></span></button>
+    </div>
+
+    <div class="drawer" id="drawer" aria-hidden="true">
+        <div class="menu-title">
+            <h3>Menu</h3>
+            <button id="close-burger">X</button>
+        </div>
+        <nav>
+            <ul id="menu"></ul>
+        </nav>
+    </div>
+
+    <div class="hero-inner">
+        <div>
+            <h1 class="title">Bienvenue à bord</h1>
+            <p class="kicker">Location de voiture 24h/24 et 7j/7</p>
+        </div>
+
+        <form class="search-bar" id="search" action="#" onsubmit="event.preventDefault();">
+            <label class="field">
+                <input type="text" placeholder="Adresse de départ" aria-label="Adresse de départ"/>
+                <span class="icon">▾</span>
+            </label>
+            <label class="field">
+                <input type="date" aria-label="Début de location"/>
+            </label>
+            <label class="field">
+                <input type="date" aria-label="Fin de location"/>
+            </label>
+            <button class="btn-primary" type="submit">Valider ma recherche</button>
+        </form>
+    </div>
+</header>
+
+<main>
+    <div class="results-head">
+        <h2><span id="count">0</span> résultats</h2>
+        <label class="field" style="width: 210px">
+            <select id="sort">
+                <option value="asc">Prix croissant</option>
+                <option value="desc">Prix décroissant</option>
+            </select>
+        </label>
+    </div>
+
+    <section id="list" aria-live="polite" aria-busy="false"></section>
+    <div class="load-sentinel" id="sentinel"></div>
+</main>
+
+<footer>
+    <div class="agency">
+        <div>
+            <img src="./assets/img/agence.jpg" alt="Notre agence de Paris"/>
+        </div>
+        <p>
+            <strong>Notre Agence de Paris</strong><br>
+            300 boulevard de Vaugirard, 75015, Paris<br>
+            Ouvert du lundi au dimanche de 8h à 20h<br>
+            01 78 23 73 20<br>
+            contact@paris-car.com
+        </p>
+    </div>
+</footer>
+</body>
+</html>

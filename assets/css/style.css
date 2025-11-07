@@ -1,0 +1,371 @@
+:root {
+    --bg-dark: #0b1820;
+    --text: #1a2b32;
+    --muted: #6b7b84;
+    --primary: #2c854a;
+    --primary-700: #256c3d;
+    --card: #ffffff;
+    --ring: #e4e9ec;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    width: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    color: var(--text);
+    background: #fff;
+}
+
+
+header.hero {
+    position: relative;
+    min-height: 60svh;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    overflow: hidden;
+    isolation: isolate;
+    background: #000 center/cover no-repeat url('../img/background.jpg');
+}
+
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity 800ms ease;
+    z-index: -2;
+    opacity: 1;
+}
+
+.hero::after {
+    z-index: -1;
+    opacity: 0;
+}
+
+.hero::marker {
+    content: ""
+}
+
+.hero .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .35) 30%, rgba(0, 0, 0, .55));
+    z-index: 0;
+}
+
+.hero-inner {
+    width: min(1100px, 92%);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 100%;
+}
+
+h1.title {
+    margin: 0 0 .25rem 0;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .55);
+}
+
+p.kicker {
+    margin: 0 0 1.25rem 0;
+    opacity: .9;
+}
+
+
+.search-bar {
+    display: grid;
+    grid-template-columns: 1.2fr repeat(2, .9fr) auto;
+    gap: .75rem;
+    width: min(1000px, 95%);
+    margin: 1.2rem auto 0;
+    align-items: center;
+    background: rgba(255, 255, 255, .12);
+    padding: .75rem;
+    border-radius: 10px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+}
+
+.field {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--ring);
+    border-radius: 8px;
+    padding: .65rem .85rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr auto;
+    gap: .5rem;
+    color: #111;
+}
+
+.field input, .field select {
+    border: 0;
+    outline: 0;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    min-width: 0;
+}
+
+.field .icon {
+    opacity: .55;
+}
+
+.btn-primary {
+    appearance: none;
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    padding: .9rem 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform .05s ease, background .2s ease;
+    white-space: nowrap;
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+.btn-primary:hover {
+    background: var(--primary-700);
+}
+
+.nav-wrap {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+}
+
+.burger {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, .4);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    background: rgba(0, 0, 0, .25);
+    backdrop-filter: blur(4px);
+}
+
+.burger span {
+    width: 18px;
+    height: 2px;
+    background: #fff;
+    display: block;
+    box-shadow: 0 6px 0 #fff, 0 -6px 0 #fff;
+}
+
+.drawer {
+    position: fixed;
+    inset: 0 0 auto auto;
+    width: 100%;
+    background: #fff;
+    color: var(--text);
+    box-shadow: -6px 0 30px rgba(0, 0, 0, .15);
+    transform: translateX(102%);
+    transition: transform .3s ease;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: auto 1fr;
+}
+
+.drawer.open {
+    transform: translateX(0);
+}
+
+.drawer .menu-title {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 1rem .5rem;
+    border-bottom: 1px solid var(--ring);
+    font-weight: bolder;
+
+}
+
+.drawer h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.drawer nav ul {
+    list-style: none;
+    margin: 0;
+    padding: .25rem 0;
+}
+
+.drawer nav li {
+    border-bottom: 1px solid var(--ring);
+}
+
+.drawer nav a {
+    display: block;
+    padding: .95rem 1rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.drawer nav a:hover {
+    background: #f7f9fa;
+}
+
+main {
+    width: min(1100px, 92%);
+    margin: 2.2rem auto 6rem;
+}
+
+.results-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.results-head h2 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+#list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.car-card {
+    display: grid;
+    grid-template-columns: 270px 1fr 224px;
+    gap: 1.2rem;
+    align-items: center;
+    padding: 2rem;
+    border: 1px solid var(--ring);
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .04);
+}
+
+.car-media {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px 1fr 28px;
+    align-items: center;
+    gap: .25rem;
+}
+
+.car-media button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.car-media img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.car-info h3 {
+    margin: 0 0 .25rem;
+    font-size: 1.1rem;
+}
+
+.car-info p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+.car-cta {
+    text-align: right;
+}
+
+.price {
+    font-weight: 700;
+    margin-bottom: .5rem;
+}
+
+.load-sentinel {
+    height: 1px;
+}
+
+footer {
+    width: min(1100px, 92%);
+    margin: 3rem auto;
+    color: var(--muted);
+}
+
+.agency {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    justify-content: center;
+}
+
+.agency>div{
+    width: 15%;
+    margin-right: 3rem;
+}
+
+@media (max-width: 980px) {
+    header.hero {
+        min-height: 58svh;
+    }
+
+    .search-bar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .car-card {
+        grid-template-columns: 200px 1fr;
+    }
+
+    .car-cta {
+        grid-column: 1 / -1;
+        text-align: left;
+    }
+}
+
+@media (max-width: 640px) {
+    header.hero {
+        min-height: 64svh;
+    }
+
+    .search-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .results-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .5rem;
+    }
+
+    .car-card {
+        grid-template-columns: 1fr;
+    }
+
+    .car-media {
+        grid-template-columns: 36px 1fr 36px;
+    }
+}
